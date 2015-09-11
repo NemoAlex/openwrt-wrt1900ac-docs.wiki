@@ -45,19 +45,19 @@
 	
 下载完成，这时候应该进入了一个容器的环境中，输入 ls 可以看到有一个 openwrt 的目录，其实在这个目录里已经可以编译 openwrt 了，但是我们为了方便，还是使用特定版本的 SDK。
 
-在 https://downloads.openwrt.org/ 找到对应的发行版和对应 CPU 架构的固件下载地址。例如我使用的就是 https://downloads.openwrt.org/chaos_calmer/15.05-rc3/mvebu/generic/
+在 https://downloads.openwrt.org/ 找到对应的发行版和对应 CPU 架构的固件下载地址。例如我使用的就是 https://downloads.openwrt.org/chaos_calmer/15.05/mvebu/generic/
 
 可以看到在目录中有一个 SDK 压缩包，复制此链接地址，下载到 VPS 上：
 
-	wget https://downloads.openwrt.org/chaos_calmer/15.05-rc3/mvebu/generic/OpenWrt-SDK-15.05-rc3-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64.tar.bz2
+	wget https://downloads.openwrt.org/chaos_calmer/15.05/mvebu/generic/OpenWrt-SDK-15.05-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64.tar.bz2
 	
 下载完成后，解压：
 
-	tar -xf OpenWrt-SDK-15.05-rc3-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64.tar.bz2
+	tar -xf OpenWrt-SDK-15.05-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64.tar.bz2
 
 进入目录
 	
-	cd OpenWrt-SDK-15.05-rc3-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64
+	cd OpenWrt-SDK-15.05-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64
 
 环境搭建好，接下来就是编译了。
 但是这里有一个坑，如果直接在这个环境编译怎么样都会报错。
@@ -126,7 +126,7 @@
 把ipk文件拷贝到宿主机：
 
 	mkdir ipks
-	docker cp 容器ID:/home/openwrt/OpenWrt-SDK-15.05-rc3-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64/bin/mvebu/packages/base/ShadowVPN_0.1.6-1_mvebu.ipk ./ipks/
+	docker cp 容器ID:/home/openwrt/OpenWrt-SDK-15.05-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64/bin/mvebu/packages/base/ShadowVPN_0.1.6-1_mvebu.ipk ./ipks/
 	...
 
 貌似是要一个一个文件拷贝，不支持通配符。如果不记得目录或者文件名的话可以进去再看一下：
