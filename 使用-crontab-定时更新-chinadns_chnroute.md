@@ -2,6 +2,8 @@
 
 由于 ChinaDNS 和 Shadowsocks 以及 ShadowVPN 使用的 chinadns_chnroute.txt 和 ignore.list 其实是同一个东西，即所有国内 IP 段。我们可以把它们配置成同一个文件，然后用定时脚本来更新它。
 
+**注意：如果网速不理想的话，执行脚本有可能会中断，导致文件不完整。所以还是建议不要自动去更新了吧。**
+
 在 System - Scheduled Tasks（系统 - 计划任务）中加入一条：
 
 ```
