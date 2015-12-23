@@ -39,9 +39,9 @@
 
 	wget -qO- https://get.docker.com/ | sh
 
-下载运行 [docker-openwrt-buildroot](https://github.com/noonien/docker-openwrt-buildroot) 镜像
+下载运行 [docker-openwrt-buildroot](https://github.com/NemoAlex/openwrt-buildroot) 镜像
 
-	docker run -t -i noonien/openwrt-buildroot:14.07 sudo -iu openwrt bash
+	docker run -t -i nemoalex/openwrt-buildroot /bin/bash
 	
 下载完成，这时候应该进入了一个容器的环境中，输入 ls 可以看到有一个 openwrt 的目录，其实在这个目录里已经可以编译 openwrt 了，但是我们为了方便，还是使用特定版本的 SDK。
 
@@ -60,15 +60,8 @@
 	cd OpenWrt-SDK-15.05-mvebu_gcc-4.8-linaro_uClibc-0.9.33.2_eabi.Linux-x86_64
 
 环境搭建好，接下来就是编译了。
-但是这里有一个坑，如果直接在这个环境编译怎么样都会报错。
-现象和[这里](http://blog.csdn.net/magicdog2009/article/details/41102811)描述的一样。
-所以我们再安装个 ccache 来解决问题。
-不要问我为什么要这样做，我也不知道。
 
-	sudo apt-get install ccache
-
-接着就可以编译了。
-这里推荐的版本是 aa65535 移植的三个软件：
+这里的示例是编译 aa65535 移植的三个软件：
 [ShadowVPN](https://github.com/aa65535/openwrt-shadowvpn)
 [Shadowsocks](https://github.com/shadowsocks/openwrt-shadowsocks)
 [ChinaDNS](https://github.com/aa65535/openwrt-chinadns)
